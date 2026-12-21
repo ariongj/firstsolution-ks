@@ -1,0 +1,16 @@
+{
+  "name": "Your Company L.L.C.",
+  "short_name": "Your Company",
+  "description": "IT equipment, networks and support for public institutions and businesses in Kosovo: planning, supply, installation and maintenance from one team.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0a1d1a",
+  "theme_color": "#0a1d1a",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

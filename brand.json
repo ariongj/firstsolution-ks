@@ -1,0 +1,27 @@
+{
+  "concept": true,
+
+  "name": "Your Company",
+  "legal": "Your Company L.L.C.",
+  "wordmark": ["Your", "Company"],
+  "logo": "src/logo-mark.svg",
+
+  "tagline": "Trusted IT partner for institutions in Kosovo",
+  "description": "IT equipment, networks and support for public institutions and businesses in Kosovo: planning, supply, installation and maintenance from one team.",
+  "years": 10,
+
+  "email": "info@example.com",
+  "phone": "+383 00 000 000",
+  "address": {
+    "en": "Your street 1, 10000 Prishtina, Kosovo",
+    "sq": "Rruga juaj 1, 10000 Prishtinë, Kosovë"
+  },
+  "map": "Prishtina, Kosovo",
+  "url": "https://www.example.com/",
+
+  "colors": {
+    "primary": "#0f8f72",
+    "accent": "#6be3b8",
+    "dark": "#0a1d1a"
+  }
+}

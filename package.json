@@ -1,0 +1,13 @@
+{
+  "name": "it-company-website-concept",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:pdf": "node build.mjs --pdf"
+  },
+  "devDependencies": {
+    "playwright": "^1.56.1"
+  }
+}
