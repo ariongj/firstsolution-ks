@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { profileHTML } from "./src/profile.mjs";
+import { buildingSVG, pins, ratio } from "./src/building.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const read = f => readFileSync(join(root, f), "utf8");
@@ -35,9 +36,13 @@ const c = {
   primary, accent, primaryLight: mix(primary, "#ffffff", 0.18), accentSoft: mix(accent, "#ffffff", 0.35),
   night950: mix(dark, "#000000", 0.35), night900: dark, night800: mix(dark, primary, 0.14), night700: mix(dark, primary, 0.28), night600: mix(dark, primary, 0.5),
   fillA: readable(primary, "#ffffff", "#000000"), fillB: readable(mix(primary, accent, 0.4), "#ffffff", "#000000"),
-  soft: mix("#ffffff", primary, 0.045)
+  soft: mix("#ffffff", primary, 0.06), deep: mix(dark, primary, 0.42),
+  // building: floors and walls, light to dark
+  b1: mix(primary, "#ffffff", 0.87), b2: mix(primary, "#ffffff", 0.77), b3: mix(primary, "#ffffff", 0.69), b4: mix(primary, "#ffffff", 0.5), b5: mix(primary, "#ffffff", 0.38)
 };
-c.accent = readable(accent, c.night700, "#ffffff");
+c.accent = readable(accent, c.deep, "#ffffff");
+c.accentDark = mix(c.accent, "#000000", 0.16);
+c.onAccent = readable(c.night900, c.accent, "#000000");
 c.primaryText = readable(primary, mix("#ffffff", primary, 0.12), "#000000");
 // Neutral greys keep their lightness but lean toward the brand hue
 const [hue] = hsl(primary);
@@ -47,9 +52,8 @@ const tint = hex => { const [, s, l] = hsl("#" + hex); return fromHsl(hue, s * 0
 const logo = read(brand.logo).match(/<svg[^>]*viewBox="([^"]+)"[^>]*>([\s\S]*)<\/svg>/);
 if (!logo) throw new Error(`${brand.logo} must be an SVG with a viewBox`);
 const html = v => String(v).replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[m]);
-const themeVars = `      /* Generated from brand.json */
-${Object.entries({ "night-950": c.night950, "night-900": c.night900, "night-800": c.night800, "night-700": c.night700, primary: c.primary, "primary-light": c.primaryLight, "primary-text": c.primaryText, accent: c.accent, "brand-rgb": toRgb(c.primary), "accent-rgb": toRgb(c.accent), "brand-grad": `linear-gradient(90deg, ${c.primary}, ${c.accent})`, "fill-grad": `linear-gradient(90deg, ${c.fillA}, ${c.fillB})` }).map(([k, v]) => `      --${k}: ${v};`).join("\n")}
-`;
+const themeVars = `  /* Generated from brand.json */
+${Object.entries({ "night-950": c.night950, "night-900": c.night900, "night-800": c.night800, "night-700": c.night700, "night-600": c.night600, deep: c.deep, primary: c.primary, "primary-fill": c.fillA, "primary-text": c.primaryText, accent: c.accent, "accent-soft": c.accentSoft, "accent-dark": c.accentDark, "on-accent": c.onAccent, b1: c.b1, b2: c.b2, b3: c.b3, b4: c.b4, b5: c.b5 }).map(([k, v]) => `  --${k}: ${v};`).join("\n")}`;
 const conceptText = { en: "Concept website. Company details, figures and product lines are sample content.", sq: "Faqe koncept. Të dhënat e kompanisë, shifrat dhe produktet janë përmbajtje shembull." };
 const jsonLd = {
   "@context": "https://schema.org", "@type": "LocalBusiness", name: brand.legal, description: brand.description, url: brand.url,
@@ -62,18 +66,20 @@ const headExtra = brand.concept
 const raw = {
   themeVars, headExtra, "mark.viewBox": logo[1], "mark.inner": logo[2].trim(),
   mapQuery: encodeURIComponent(brand.map), tel: brand.phone.replace("(0)", "").replace(/[^+\d]/g, ""),
-  nameWidth: Math.max(6, brand.name.length * 0.62).toFixed(2), // sizes the large footer name so it always fits
-  conceptNote: brand.concept ? `    <p class="concept-note"><span lang="en">${conceptText.en}</span> <span lang="sq">${conceptText.sq}</span></p>\n` : ""
+  conceptNote: brand.concept ? `      <span class="concept-note"><span lang="en">${conceptText.en}</span><span lang="sq">${conceptText.sq}</span></span>\n` : "",
+  building: buildingSVG, buildingRatio: ratio
 };
 // Values used as JavaScript data rather than as HTML
 const json = {
   titles: { en: `${brand.name} — ${brand.tagline.en}`, sq: `${brand.name} — ${brand.tagline.sq}` },
-  formEndpoint: brand.formEndpoint ?? ""
+  formEndpoint: brand.formEndpoint ?? "",
+  get sq() { return Object.fromEntries(Object.entries(JSON.parse(read("src/sq.json"))).map(([k, v]) => [k, fill(v)])); }
 };
 if (json.formEndpoint && !json.formEndpoint.startsWith("https://")) throw new Error("brand.json: formEndpoint must be empty or start with https://");
 function value(key) {
   if (key in raw) return raw[key];
   const [group, name] = key.split(".");
+  if (group === "pin") return pins[name][key.split(".")[2]];
   if (group === "c" && c[name]) return c[name];
   if (group === "rgb" && c[name]) return toRgb(c[name]).join(",");
   if (group === "t") return tint(name);
@@ -89,7 +95,12 @@ const render = page => page.split(/(<script>[\s\S]*?<\/script>)/).map(part => pa
 /* ---------- write dist/ ---------- */
 const out = (f, data) => writeFileSync(join(root, "dist", f), data);
 mkdirSync(join(root, "dist"), { recursive: true });
-out("index.html", render(read("src/index.html")));
+const page = read("src/index.html").replace("{{file.css}}", () => read("src/style.css")).replace("{{file.js}}", () => read("src/app.js"));
+// Every English text needs an Albanian one, and the other way round
+const keys = new Set([...page.matchAll(/data-i18n(?:-ph)?="([^"]+)"/g)].map(m => m[1])), sqKeys = Object.keys(JSON.parse(read("src/sq.json")));
+const missing = [...keys].filter(k => !sqKeys.includes(k)), unused = sqKeys.filter(k => !keys.has(k));
+if (missing.length || unused.length) throw new Error(`src/sq.json: missing ${missing.join(", ") || "none"}; unused ${unused.join(", ") || "none"}`);
+out("index.html", render(page));
 out("404.html", render(read("src/404.html")));
 const [vx, vy, vw, vh] = logo[1].split(/[\s,]+/).map(Number), scale = 26 / Math.max(vw, vh);
 out("favicon.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="${c.night900}"/><g color="${c.accent}" transform="translate(${20 - (vx + vw / 2) * scale} ${20 - (vy + vh / 2) * scale}) scale(${scale})">${raw["mark.inner"]}</g></svg>\n`);

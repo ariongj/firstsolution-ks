@@ -21,19 +21,32 @@ Button and text colours are adjusted automatically so they stay readable with th
 
 ## What is included
 
-- One-page site: hero with project tracker, institutions, solutions, typical projects, about, process, who we serve, FAQ, what's next, contact
-- Catalogue with 14 product lines, filters, search and a quote list saved in the visitor's browser
-- Three-step offer request that opens the visitor's email app with everything filled in
-- Two-page company profile PDF in both languages
-- 404 page, favicon, web manifest, sitemap
+- **Building walk-through:** an illustrated office building that lights up desks, network, servers, power and security as the visitor scrolls, each explained in plain language
+- **Planner:** people and floors in, equipment list out, with the reason for every number and one button to add it all to the quote list
+- **Catalogue** with 14 product lines, filters and search, and a **quote list** saved in the visitor's browser
+- **Offer request** in three steps, filled in from whatever the visitor was looking at
+- How a contract runs for institutions, with the documents they receive at each step
+- Example projects, about, common questions, contact with map
+- Two-page company profile PDF in both languages, 404 page, favicon, web manifest, sitemap
+
+## Where things are
+
+| File | What it holds |
+|---|---|
+| `brand.json` | Name, contacts, colours |
+| `src/index.html` | Page structure and English texts |
+| `src/sq.json` | Albanian texts (the build stops if one is missing) |
+| `src/app.js` | Products, planner rules and all behaviour |
+| `src/building.mjs` | The building drawing |
+| `src/style.css` | Styles |
+| `src/profile.mjs` | Company profile PDF |
 
 ## Before a buyer goes live
 
-- **Texts:** all copy is sample content. The buyer must confirm every claim, above all tender experience, warranty terms, client types and response times. English texts are in the page body of `src/index.html`, Albanian texts in the `SQ` list in the same file, PDF texts in `src/profile.mjs`.
+- **Texts:** all copy is sample content. The buyer must confirm every claim, above all tender experience, warranty terms, client types and response times. The planner's rules are common rules of thumb (`planItems` in `src/app.js`); the buyer's engineers should approve them.
 - **Vendor names and logos:** HP, Dell, Lenovo, Cisco, Microsoft, Check Point, APC, TP-Link and Omada are trademarks of their owners. Keep only the vendors the buyer really supplies, and follow each vendor's partner rules for logo use.
 - **Photos:** loaded from Unsplash. Replace them with the buyer's own photos where possible.
 - **Offer request:** by default it opens the visitor's email app with the request filled in. To deliver requests straight to an inbox, create a form at a service such as Formspree and put its `https://` address in `formEndpoint` in `brand.json`. The site sends JSON with `name`, `email`, `subject` and `message`.
-- **Map:** the city pins in "What's next" are drawn in `src/index.html`; the contact map follows `map` in `brand.json`.
 
 ## Publish the demo
 

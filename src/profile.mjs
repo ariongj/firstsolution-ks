@@ -7,7 +7,7 @@ const T = {
     aboutH: "About us", about: ["{{name}} is a team of engineers and procurement specialists who help organizations buy the right technology once, instead of twice.", "We begin with how your people work, then choose the equipment. Every delivery is configured, tested and documented before we hand it over."],
     ceoH: "A word from our director", ceo: "Most IT problems we are called to fix began as a purchase nobody had time to plan. So we slow down at the start: we ask questions, visit the site and put the answers in writing.",
     quote: "Plan it once. Rely on it for years.", sign: "Director, {{legal}}", solH: "Solutions",
-    sols: [["Workplace & Servers", "Laptops, workstations, servers and storage.", ["HP", "Dell", "Lenovo"]], ["Networks & Wi-Fi", "Cabling, switching and managed Wi-Fi.", ["Cisco", "TP-Link", "Omada"]], ["Power & Continuity", "UPS systems sized for your real load.", ["APC"]], ["Licensing & Security", "Software licensing and firewalls.", ["Microsoft", "Check Point"]]],
+    sols: [["Workplaces and servers", "Laptops, workstations, servers and backup.", ["HP", "Dell", "Lenovo"]], ["Network and Wi-Fi", "Cabling, switching and managed Wi-Fi.", ["Cisco", "TP-Link", "Omada"]], ["Backup power", "UPS systems sized for your real load.", ["APC"]], ["Security and licences", "Software licensing and firewalls.", ["Microsoft", "Check Point"]]],
     whyH: "Why institutions choose us",
     why: [["Public tender experience", "Complete, compliant offers, delivered exactly to the technical specification."], ["Trusted global brands", "Traceable equipment with official manufacturer warranty."], ["Security & data protection", "Firewalls, licensing and secure configuration for sensitive public data."], ["On-time delivery", "Clear timelines and coordinated installation, even for multi-site rollouts."], ["Transparent documentation", "Delivery notes, warranty certificates and handover reports, ready for audits."], ["Support for the full contract", "On-site and remote support throughout the warranty and beyond."]],
     procH: "How we work", proc: [["Needs & specification", "We assess your setup and help define requirements and budget."], ["Offer & tender", "A complete, compliant offer with the right hardware and software."], ["Delivery & setup", "We supply, install and configure with minimal disruption."], ["Long-term support", "Maintenance, warranty service and future upgrades."]],
@@ -21,7 +21,7 @@ const T = {
     aboutH: "Rreth nesh", about: ["{{name}} është një ekip inxhinierësh dhe specialistësh prokurimi që i ndihmon organizatat ta blejnë teknologjinë e duhur një herë, jo dy.", "Fillojmë nga mënyra si punojnë njerëzit tuaj, pastaj zgjedhim pajisjet. Çdo dorëzim konfigurohet, testohet dhe dokumentohet para se ta dorëzojmë."],
     ceoH: "Një fjalë nga drejtori ynë", ceo: "Shumica e problemeve IT që na thërrasin t’i zgjidhim kanë nisur si një blerje që askush nuk pati kohë ta planifikonte. Prandaj në fillim nuk nxitohemi: bëjmë pyetje, vizitojmë vendin dhe i shkruajmë përgjigjet.",
     quote: "Planifikojeni një herë. Mbështetuni në të me vite.", sign: "Drejtori, {{legal}}", solH: "Zgjidhjet",
-    sols: [["Pajisje pune & serverë", "Laptopë, stacione pune, serverë dhe ruajtje.", ["HP", "Dell", "Lenovo"]], ["Rrjete & Wi-Fi", "Kabllim, switching dhe Wi-Fi i menaxhuar.", ["Cisco", "TP-Link", "Omada"]], ["Energji & vazhdimësi", "Sisteme UPS sipas ngarkesës reale.", ["APC"]], ["Licencim & siguri", "Licencim softueri dhe firewall.", ["Microsoft", "Check Point"]]],
+    sols: [["Vendet e punës dhe serverët", "Laptopë, stacione pune, serverë dhe ruajtje.", ["HP", "Dell", "Lenovo"]], ["Rrjeti dhe Wi-Fi", "Kabllim, switching dhe Wi-Fi i menaxhuar.", ["Cisco", "TP-Link", "Omada"]], ["Energjia rezervë", "Sisteme UPS sipas ngarkesës reale.", ["APC"]], ["Siguria dhe licencat", "Licencim softueri dhe firewall.", ["Microsoft", "Check Point"]]],
     whyH: "Pse na zgjedhin institucionet",
     why: [["Përvojë në tenderë publikë", "Oferta të plota, të dorëzuara saktësisht sipas specifikave teknike."], ["Marka globale të besuara", "Pajisje të gjurmueshme me garanci zyrtare nga prodhuesi."], ["Siguri e të dhënave", "Firewall, licencim dhe konfigurim i sigurt për të dhëna të ndjeshme publike."], ["Dorëzim në kohë", "Afate të qarta dhe instalim i koordinuar, edhe në shumë lokacione."], ["Dokumentacion transparent", "Fletëdërgesa, garanci dhe raporte dorëzimi, gati për auditim."], ["Mbështetje e plotë", "Mbështetje në vend dhe në distancë gjatë garancisë dhe më tej."]],
     procH: "Si punojmë", proc: [["Nevojat dhe specifikimi", "Vlerësojmë gjendjen dhe ndihmojmë në përcaktimin e kërkesave."], ["Oferta dhe tenderi", "Ofertë e plotë me pajisjet dhe softuerin e duhur."], ["Dorëzim dhe instalim", "Furnizojmë, instalojmë dhe konfigurojmë me ndërprerje minimale."], ["Mbështetje afatgjatë", "Mirëmbajtje, shërbim garancie dhe përmirësime."]],
@@ -37,13 +37,13 @@ const CSS = `
 @page { size: A4; margin: 0; }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
-body { font-family: "Inter", Arial, sans-serif; color: {{c.night900}}; -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size: 9.6pt; line-height: 1.5; }
+body { font-family: "Red Hat Text", Arial, sans-serif; color: {{c.night900}}; -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size: 9.6pt; line-height: 1.5; }
 .page { width: 210mm; height: 297mm; position: relative; overflow: hidden; break-after: page; display: flex; flex-direction: column; }
 .page:last-child { break-after: auto; }
-h1, h2, h3, p { margin: 0; } h1, h2, h3 { letter-spacing: -0.02em; line-height: 1.15; }
-.hero { color: #fff; padding: 14mm 16mm 11mm; background: radial-gradient(120mm 80mm at 90% 0%, rgba({{rgb.primary}},.45), transparent 60%), linear-gradient(160deg, {{c.night800}}, {{c.night950}}); }
+h1, h2, h3, p { margin: 0; } h1, h2, h3, .h, .wm, .stats b, blockquote, .lg { font-family: "Red Hat Display", Arial, sans-serif; } h1, h2, h3 { letter-spacing: -0.02em; line-height: 1.15; }
+.hero { color: #fff; padding: 14mm 16mm 11mm; background: {{c.deep}}; }
 .top { display: flex; justify-content: space-between; align-items: center; }
-.brand { display: flex; align-items: center; gap: 3mm; } .brand svg { width: 12mm; height: 10mm; }
+.brand { display: flex; align-items: center; gap: 3mm; } .brand svg { width: 12mm; height: 10mm; color: {{c.accent}}; } .mini .brand svg { color: {{c.primary}}; }
 .wm { font-weight: 800; line-height: 1.05; font-size: 12.5pt; letter-spacing: -0.02em; } .wm span { display: block; }
 .doc { font-size: 10pt; font-weight: 700; color: {{c.accent}}; }
 .kicker { margin-top: 11mm; font-size: 9.5pt; font-weight: 700; color: {{c.accent}}; }
@@ -56,7 +56,7 @@ h1, h2, h3, p { margin: 0; } h1, h2, h3 { letter-spacing: -0.02em; line-height: 
 .h { font-size: 13pt; font-weight: 800; margin-bottom: 3.5mm; }
 .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 9mm; }
 .about p { color: {{t.34445f}}; margin-bottom: 3mm; }
-.ceo { margin-top: 5mm; background: {{c.night800}}; color: #fff; border-radius: 4mm; padding: 5.5mm 6mm; }
+.ceo { margin-top: 5mm; background: {{c.deep}}; color: #fff; border-radius: 4mm; padding: 5.5mm 6mm; }
 .ceo h3 { font-size: 9.5pt; color: {{c.accent}}; margin-bottom: 2mm; } .ceo .ceo-t { color: {{t.c6d3e8}}; font-size: 9pt; margin: 0; }
 .ceo blockquote { margin: 3.5mm 0 0; font-size: 12.5pt; font-weight: 800; line-height: 1.3; } .ceo small { display: block; margin-top: 2mm; color: {{t.b3c2da}}; font-weight: 600; }
 .sol { display: grid; gap: 2.8mm; } .sol > div { border: 1px solid {{t.e3e9f2}}; border-radius: 3.5mm; padding: 3.2mm 4.5mm; }
@@ -70,7 +70,7 @@ h1, h2, h3, p { margin: 0; } h1, h2, h3 { letter-spacing: -0.02em; line-height: 
 .lg { display: inline-flex; align-items: center; gap: 1.5mm; font-weight: 800; font-size: 11pt; letter-spacing: -0.02em; } .lg svg { width: 8mm; height: 8mm; fill: currentColor; } .lg svg.w2 { width: 13mm; height: 7mm; } .lg svg.w3 { width: 21mm; height: 7mm; }
 .serve { display: flex; flex-wrap: wrap; gap: 2mm; } .serve span { border: 1px solid {{t.d5ddeb}}; border-radius: 10mm; padding: 1.4mm 3.4mm; font-weight: 600; font-size: 8.6pt; }
 .sp { margin-top: 10mm; }
-.foot { background: {{c.night950}}; color: #fff; padding: 6mm 16mm 5mm; font-size: 8.8pt; } .foot > div { display: grid; grid-template-columns: 1.5fr 1fr 1.2fr auto; gap: 6mm; font-weight: 600; align-items: end; }
+.foot { background: {{c.deep}}; color: #fff; padding: 6mm 16mm 5mm; font-size: 8.8pt; } .foot > div { display: grid; grid-template-columns: 1.5fr 1fr 1.2fr auto; gap: 6mm; font-weight: 600; align-items: end; }
 .foot b { display: block; color: {{c.accent}}; font-size: 8pt; font-weight: 600; } .foot small { font-size: 8pt; color: {{t.b3c2da}}; } .foot .note { margin-top: 3mm; font-size: 7.6pt; color: {{t.b3c2da}}; }
 .mini { padding: 11mm 16mm 0; }  .mini .doc { color: {{c.primaryText}}; }`;
 
@@ -79,7 +79,7 @@ export function profileHTML(lang, symbols, note) {
   const t = T[lang], brand = '<div class="brand"><svg viewBox="{{mark.viewBox}}">{{mark.inner}}</svg><div class="wm"><span>{{wordmark.0}}</span><span>{{wordmark.1}}</span></div></div>';
   const foot = n => `<div class="foot"><div><span><b>${t.addrL}</b>${t.addr}</span><span><b>${t.phoneL}</b>{{phone}}</span><span><b>${t.emailL}</b>{{email}}</span><small>${t.page} ${n} / 2</small></div>${note ? `<p class="note">${note}</p>` : ""}</div>`;
   const cards = list => list.map(([h, d]) => `<div><h3>${amp(h)}</h3><p>${amp(d)}</p></div>`).join("");
-  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><title>{{legal}} — ${t.doc}</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"><style>${CSS}</style></head><body>
+  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><title>{{legal}} — ${t.doc}</title><link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800;900&family=Red+Hat+Text:wght@400;500;600;700&display=swap" rel="stylesheet"><style>${CSS}</style></head><body>
 <svg width="0" height="0" style="position:absolute">${symbols}</svg>
 <section class="page"><div class="hero"><div class="top">${brand}<div class="doc">${t.doc}</div></div><div class="kicker">${t.kicker}</div><h1>${t.title} <em>${t.title2}</em></h1><p class="lead">${t.lead}</p><div class="stats">${t.stats.map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join("")}</div></div>
 <div class="content"><div class="cols"><div class="about"><div class="h">${t.aboutH}</div>${t.about.map(x => `<p>${x}</p>`).join("")}<div class="ceo"><h3>${t.ceoH}</h3><p class="ceo-t">${t.ceo}</p><blockquote>${t.quote}</blockquote><small>${t.sign}</small></div></div>
