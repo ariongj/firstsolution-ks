@@ -249,7 +249,7 @@ main section:not(.story) :focus-visible, .drawer :focus-visible { outline-color:
 .contact dt { font-size: 15px; color: var(--ink-soft); }
 .contact dd { margin: 0; font-weight: 700; font-size: 19px; overflow-wrap: anywhere; }
 .contact dd a:hover { color: var(--primary-text); text-decoration: underline; }
-.map { height: 260px; border-radius: var(--r); overflow: hidden; background: {{t.dbe3ee}}; display: grid; place-items: center; }
+.map:has(iframe) { height: 300px; border-radius: var(--r); overflow: hidden; background: {{t.dbe3ee}}; }
 .map iframe { width: 100%; height: 100%; border: 0; }
 .card { padding: 36px; border-radius: 20px; background: #fff; border: 1px solid var(--line); }
 .wiz-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
