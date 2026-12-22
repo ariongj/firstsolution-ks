@@ -65,6 +65,12 @@ const raw = {
   nameWidth: Math.max(6, brand.name.length * 0.62).toFixed(2), // sizes the large footer name so it always fits
   conceptNote: brand.concept ? `    <p class="concept-note"><span lang="en">${conceptText.en}</span> <span lang="sq">${conceptText.sq}</span></p>\n` : ""
 };
+// Values used as JavaScript data rather than as HTML
+const json = {
+  titles: { en: `${brand.name} — ${brand.tagline.en}`, sq: `${brand.name} — ${brand.tagline.sq}` },
+  formEndpoint: brand.formEndpoint ?? ""
+};
+if (json.formEndpoint && !json.formEndpoint.startsWith("https://")) throw new Error("brand.json: formEndpoint must be empty or start with https://");
 function value(key) {
   if (key in raw) return raw[key];
   const [group, name] = key.split(".");
@@ -75,7 +81,7 @@ function value(key) {
   if (v === undefined) throw new Error(`Missing in brand.json: ${key}`);
   return html(v);
 }
-const fill = (text, escape = v => v) => text.replace(/\{\{([\w.]+)\}\}/g, (_, k) => escape(value(k)));
+const fill = (text, escape = v => v) => text.replace(/\{\{([\w.]+)\}\}/g, (_, k) => k.startsWith("json.") ? JSON.stringify(json[k.slice(5)]).replace(/</g, "\\u003c") : escape(value(k)));
 // Inside <script>, values also sit in JS strings, so quotes and backslashes need escaping
 const jsSafe = v => v.replace(/\\/g, "\\\\").replace(/`/g, "\\`").replace(/\$\{/g, "\\${");
 const render = page => page.split(/(<script>[\s\S]*?<\/script>)/).map(part => part.startsWith("<script>") ? fill(part, jsSafe) : fill(part)).join("");

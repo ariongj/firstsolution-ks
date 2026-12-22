@@ -4,7 +4,7 @@ A ready-made bilingual website (English and Albanian) for a company that sells I
 
 ## Rebrand it for a buyer
 
-1. Edit `brand.json`: name, legal name, contacts, address, years of experience and three colours.
+1. Edit `brand.json`: name, legal name, contacts, address, tagline, years of experience and three colours.
 2. Replace `src/logo-mark.svg` with the buyer's logo mark (an SVG with a `viewBox`; use `currentColor` so it works on light and dark).
 3. Set `"concept": false`. This removes the "Concept website" note, lets search engines index the site and adds company details for Google.
 4. Build:
@@ -32,7 +32,7 @@ Button and text colours are adjusted automatically so they stay readable with th
 - **Texts:** all copy is sample content. The buyer must confirm every claim, above all tender experience, warranty terms, client types and response times. English texts are in the page body of `src/index.html`, Albanian texts in the `SQ` list in the same file, PDF texts in `src/profile.mjs`.
 - **Vendor names and logos:** HP, Dell, Lenovo, Cisco, Microsoft, Check Point, APC, TP-Link and Omada are trademarks of their owners. Keep only the vendors the buyer really supplies, and follow each vendor's partner rules for logo use.
 - **Photos:** loaded from Unsplash. Replace them with the buyer's own photos where possible.
-- **Offer request:** there is no server; it relies on the visitor's email app. Connect a form service if the buyer wants requests delivered directly.
+- **Offer request:** by default it opens the visitor's email app with the request filled in. To deliver requests straight to an inbox, create a form at a service such as Formspree and put its `https://` address in `formEndpoint` in `brand.json`. The site sends JSON with `name`, `email`, `subject` and `message`.
 - **Map:** the city pins in "What's next" are drawn in `src/index.html`; the contact map follows `map` in `brand.json`.
 
 ## Publish the demo
