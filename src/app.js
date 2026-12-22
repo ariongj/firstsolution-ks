@@ -34,6 +34,7 @@ document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click
 /* ---------- Headline word ---------- */
 let word = 0;
 if (!reduced) setInterval(() => {
+  if (document.hidden || $("rotator").getBoundingClientRect().bottom < 0) return; // not visible, nothing to do
   $("rotator").classList.add("out");
   setTimeout(() => { word = (word + 1) % WORDS[lang].length; $("rotator").textContent = WORDS[lang][word]; $("rotator").classList.remove("out"); }, 300);
 }, 2800);
@@ -69,6 +70,7 @@ function track() {
   if (now) show(now.dataset.step);
   else show(storySteps[0].getBoundingClientRect().top > line ? "" : storySteps[storySteps.length - 1].dataset.step);
 }
+new IntersectionObserver(([e]) => stage.classList.toggle("live", e.isIntersecting)).observe(stage);
 window.addEventListener("scroll", track, { passive: true });
 window.addEventListener("resize", track);
 track();
@@ -449,10 +451,20 @@ $("planAdd").addEventListener("click", () => {
 });
 $("planRange").value = toSlider(+$("planPeople").value);
 
+/* ---------- Map: Google's code is heavy, so it loads only when asked for ---------- */
+$("mapShow").addEventListener("click", () => {
+  const frame = document.createElement("iframe");
+  frame.src = $("map").dataset.src; frame.title = $("map").dataset.title; frame.referrerPolicy = "no-referrer-when-downgrade";
+  $("map").replaceChildren(frame); frame.focus({ preventScroll: true });
+});
+
 /* ---------- Load photos only when they come near the screen ---------- */
 const photos = new IntersectionObserver(entries => entries.forEach(e => {
   if (!e.isIntersecting) return;
-  e.target.style.setProperty("--img", `url('${e.target.dataset.img}')`); photos.unobserve(e.target);
+  // Ask for the size this screen needs, in steps so browsers can reuse cached copies
+  const box = e.target.getBoundingClientRect(), need = Math.max(box.width, box.height * 1.5) * Math.min(devicePixelRatio, 2);
+  const src = e.target.dataset.img.replace(/w=\d+/, "w=" + [480, 720, 960, 1200, 1600].find((w, i, all) => w >= need || i === all.length - 1));
+  e.target.style.setProperty("--img", `url('${src}')`); photos.unobserve(e.target);
 }), { rootMargin: "700px 0px" });
 document.querySelectorAll("[data-img]").forEach(el => photos.observe(el));
 

@@ -120,7 +120,7 @@ main section:not(.story) :focus-visible, .drawer :focus-visible { outline-color:
 .cable, .mains, .uplink, .guard, .cable-flow, .mains-flow { fill: none; stroke-width: 2.6; stroke-linejoin: round; }
 .cable { stroke: var(--primary); } .mains { stroke: var(--accent-dark); stroke-dasharray: 2 5; } .uplink { stroke: #fff; stroke-dasharray: 6 5; } .guard { stroke: #e8694a; stroke-width: 3.2; }
 .cable-flow { stroke: #fff; stroke-width: 3.4; stroke-linecap: round; stroke-dasharray: 1 60; animation: flow 2.6s linear infinite; }
-.mains-flow { stroke: var(--accent); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 1 26; animation: flow 1.6s linear infinite; opacity: 0; }
+.mains-flow { stroke: var(--accent); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 1 26; animation: flow 1.6s linear infinite; }
 @keyframes flow { to { stroke-dashoffset: -122; } }
 .person path { fill: var(--primary); } .person.b path { fill: #e8694a; } .person circle { fill: #e9bd98; }
 .leaf { fill: #2f8f6f; } .pot { fill: #c96f4a; } .shade { fill: var(--b3); }
@@ -130,7 +130,11 @@ main section:not(.story) :focus-visible, .drawer :focus-visible { outline-color:
 .building [class^="k-"], .plant, .person, .win { transition: opacity .45s; }
 :where(.stage[data-on]:not([data-on=""])) :where([class^="k-"], .plant, .person) { opacity: .14; }
 .stage[data-on="work"] .person, .k-work .person, .stage[data-on="work"] .k-work, .stage[data-on="net"] .k-net, .stage[data-on="srv"] .k-srv, .stage[data-on="pow"] .k-pow, .stage[data-on="sec"] .k-sec { opacity: 1; }
-.stage[data-on="pow"] .mains-flow { opacity: 1; }
+.mains-flow { display: none; }
+.stage[data-on="pow"] .mains-flow { display: inline; }
+/* Movement runs only while the building is on screen, and only in the part being explained */
+.cable-flow, .mains-flow, .wave { animation-play-state: paused; }
+.stage.live:is([data-on=""], [data-on="net"]) :is(.cable-flow, .wave), .stage.live[data-on="pow"] .mains-flow { animation-play-state: running; }
 .stage[data-on="pow"] .k-srv, .stage[data-on="srv"] .k-net { opacity: .6; }
 .stage[data-on="work"] .win, .stage[data-on="srv"] .win, .stage[data-on="net"] .win, .stage[data-on="sec"] .win { opacity: .45; }
 .stage[data-on="net"] .cable, .stage[data-on="sec"] .guard { stroke-width: 4.5; }
@@ -245,7 +249,7 @@ main section:not(.story) :focus-visible, .drawer :focus-visible { outline-color:
 .contact dt { font-size: 15px; color: var(--ink-soft); }
 .contact dd { margin: 0; font-weight: 700; font-size: 19px; overflow-wrap: anywhere; }
 .contact dd a:hover { color: var(--primary-text); text-decoration: underline; }
-.map { height: 260px; border-radius: var(--r); overflow: hidden; background: {{t.dbe3ee}}; }
+.map { height: 260px; border-radius: var(--r); overflow: hidden; background: {{t.dbe3ee}}; display: grid; place-items: center; }
 .map iframe { width: 100%; height: 100%; border: 0; }
 .card { padding: 36px; border-radius: 20px; background: #fff; border: 1px solid var(--line); }
 .wiz-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
@@ -341,6 +345,9 @@ body.drawer-open .drawer-bg { opacity: 1; visibility: visible; }
   .pin { height: 28px; min-width: 28px; transform: translate(-50%, -50%); font-size: 13px; } .pin b { width: 24px; }
   .step { min-height: 0; padding: 44px 0; scroll-margin-top: calc(46svh + var(--head)); }
   .step:last-of-type { padding-bottom: 72px; }
+  /* Fewer redraws on phones: the small drawing looks the same, the processor rests */
+  .cable-flow { animation-timing-function: steps(32); } .mains-flow { animation-timing-function: steps(20); } .wave { animation: none; opacity: .5; } .w2 { display: none; }
+  .stage.live[data-on=""] .cable-flow { animation-play-state: paused; }
   .planner, .about, .faq-grid, .contact { grid-template-columns: minmax(0, 1fr); }
   .plan-out { border-left: 0; border-top: 1px solid var(--line); }
   .about, .faq-grid, .contact { gap: 40px; }

@@ -26,7 +26,7 @@ Button and text colours are adjusted automatically so they stay readable with th
 - **Catalogue** with 14 product lines, filters and search, and a **quote list** saved in the visitor's browser
 - **Offer request** in three steps, filled in from whatever the visitor was looking at
 - How a contract runs for institutions, with the documents they receive at each step
-- Example projects, about, common questions, contact with map
+- Example projects, about, common questions, contact with a map that loads on request
 - Two-page company profile PDF in both languages, 404 page, favicon, web manifest, sitemap
 
 ## Where things are
