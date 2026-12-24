@@ -5,7 +5,7 @@ const WORDS = {
   en: ["institutions", "ministries", "municipalities", "hospitals", "schools", "businesses"],
   sq: ["institucionet", "ministritë", "komunat", "spitalet", "shkollat", "bizneset"]
 };
-const ARIA_SQ = { "Main": "Kryesore", "Menu": "Menyja", "Close": "Mbyll", "Language": "Gjuha", "Quote list": "Lista e ofertës", "Search products": "Kërkoni produkte", "Team at work": "Ekipi në punë" };
+const ARIA_SQ = { "Main": "Kryesore", "Menu": "Menyja", "Close": "Mbyll", "Language": "Gjuha", "Quote list": "Lista e ofertës", "Search products": "Kërkoni produkte", "Team at work": "Ekipi në punë", "Kind of building": "Lloji i ndërtesës" };
 const $ = id => document.getElementById(id);
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const texts = [...document.querySelectorAll("[data-i18n]")].map(el => [el, el.innerHTML, SQ[el.dataset.i18n]]);
@@ -24,7 +24,7 @@ function setLang(l) {
   document.querySelectorAll(".lang button").forEach(b => { b.classList.toggle("on", b.dataset.lang === l); b.setAttribute("aria-pressed", b.dataset.lang === l); });
   document.querySelectorAll(".profile-link").forEach(a => { a.href = `company-profile-${l}.pdf`; });
   word = 0; $("rotator").textContent = WORDS[l][0];
-  if (ready) { wizRender(); renderPlan(); renderFilters(); renderCatalogue(); renderBasket(); }
+  if (ready) { renderTown(); wizRender(); renderPlan(); renderFilters(); renderCatalogue(); renderBasket(); }
 }
 document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
   setLang(b.dataset.lang);
@@ -213,37 +213,37 @@ const CATS = [
   { k: "security", en: "Security", sq: "Siguri" }
 ];
 const PRODUCTS = [
-  { id: "hp-elitebook", name: "HP EliteBook series", brand: "HP", cat: "laptops", ill: "laptop", logo: "hp", need: "computers",
+  { id: "hp-elitebook", name: "HP EliteBook series", brand: "HP", cat: "laptops", ill: "laptop-a", logo: "hp", need: "computers",
     en: ['14" and 16" business laptops', "Intel Core Ultra or AMD Ryzen", "Official HP warranty"],
     sq: ['Laptopë biznesi 14" dhe 16"', "Intel Core Ultra ose AMD Ryzen", "Garanci zyrtare HP"] },
-  { id: "dell-pro-laptop", name: "Dell Pro laptops", brand: "Dell", cat: "laptops", ill: "laptop", logo: "dell", need: "computers",
+  { id: "dell-pro-laptop", name: "Dell Pro laptops", brand: "Dell", cat: "laptops", ill: "laptop-b", logo: "dell", need: "computers",
     en: ["Business laptops for every role", "Built for daily mobile work", "Official Dell warranty"],
     sq: ["Laptopë biznesi për çdo rol", "Të ndërtuar për punë të përditshme në lëvizje", "Garanci zyrtare Dell"] },
-  { id: "lenovo-thinkpad", name: "Lenovo ThinkPad series", brand: "Lenovo", cat: "laptops", ill: "laptop", logo: "lenovo", need: "computers",
+  { id: "lenovo-thinkpad", name: "Lenovo ThinkPad series", brand: "Lenovo", cat: "laptops", ill: "laptop-c", logo: "lenovo", need: "computers",
     en: ["Durable ThinkPad design and keyboard", "T, E and X1 series", "Official Lenovo warranty"],
     sq: ["Dizajn dhe tastierë ThinkPad e qëndrueshme", "Seritë T, E dhe X1", "Garanci zyrtare Lenovo"] },
-  { id: "hp-elite-desktop", name: "HP Elite desktops", brand: "HP", cat: "desktops", ill: "desktop", logo: "hp", need: "computers",
+  { id: "hp-elite-desktop", name: "HP Elite desktops", brand: "HP", cat: "desktops", ill: "desktop-a", logo: "hp", need: "computers",
     en: ["Mini, small form factor and tower", "Easy to manage across fleets", "Official HP warranty"],
     sq: ["Mini, format i vogël dhe tower", "Menaxhim i lehtë i flotës së pajisjeve", "Garanci zyrtare HP"] },
-  { id: "dell-pro-desktop", name: "Dell Pro desktops", brand: "Dell", cat: "desktops", ill: "desktop", logo: "dell", need: "computers",
+  { id: "dell-pro-desktop", name: "Dell Pro desktops", brand: "Dell", cat: "desktops", ill: "desktop-b", logo: "dell", need: "computers",
     en: ["Micro, small form factor and tower", "Reliable everyday office PCs", "Official Dell warranty"],
     sq: ["Micro, format i vogël dhe tower", "Kompjuterë të besueshëm për zyrë", "Garanci zyrtare Dell"] },
-  { id: "lenovo-thinkcentre", name: "Lenovo ThinkCentre & ThinkStation", brand: "Lenovo", cat: "desktops", ill: "desktop", logo: "lenovo", need: "computers",
+  { id: "lenovo-thinkcentre", name: "Lenovo ThinkCentre & ThinkStation", brand: "Lenovo", cat: "desktops", ill: "desktop-c", logo: "lenovo", need: "computers",
     en: ["Office desktops and pro workstations", "For CAD, design and data work", "Official Lenovo warranty"],
     sq: ["Desktopë zyre dhe stacione pune profesionale", "Për CAD, dizajn dhe punë me të dhëna", "Garanci zyrtare Lenovo"] },
-  { id: "dell-poweredge", name: "Dell PowerEdge servers", brand: "Dell", cat: "servers", ill: "server", logo: "dell", need: "servers",
+  { id: "dell-poweredge", name: "Dell PowerEdge servers", brand: "Dell", cat: "servers", ill: "server-a", logo: "dell", need: "servers",
     en: ["Rack and tower servers", "Virtualization, databases and files", "Official Dell warranty"],
     sq: ["Serverë rack dhe tower", "Virtualizim, baza të dhënash dhe skedarë", "Garanci zyrtare Dell"] },
-  { id: "lenovo-thinksystem", name: "Lenovo ThinkSystem servers", brand: "Lenovo", cat: "servers", ill: "server", logo: "lenovo", need: "servers",
+  { id: "lenovo-thinksystem", name: "Lenovo ThinkSystem servers", brand: "Lenovo", cat: "servers", ill: "server-b", logo: "lenovo", need: "servers",
     en: ["Rack and tower servers", "Storage for growing data", "Official Lenovo warranty"],
     sq: ["Serverë rack dhe tower", "Ruajtje për të dhëna në rritje", "Garanci zyrtare Lenovo"] },
-  { id: "cisco-catalyst", name: "Cisco Catalyst switches", brand: "Cisco", cat: "network", ill: "switch", logo: "cisco", need: "network",
+  { id: "cisco-catalyst", name: "Cisco Catalyst switches", brand: "Cisco", cat: "network", ill: "switch-a", logo: "cisco", need: "network",
     en: ["Access and core switching", "PoE for phones, cameras and Wi-Fi", "Enterprise-grade reliability"],
     sq: ["Switching për qasje dhe bërthamë", "PoE për telefona, kamera dhe Wi-Fi", "Besueshmëri e nivelit të ndërmarrjeve"] },
   { id: "omada-ap", name: "Omada Wi-Fi access points", brand: "Omada", cat: "network", ill: "ap", logo: "omadacloud", need: "network",
     en: ["Wi-Fi 6, 6E and 7 access points", "Ceiling, wall and outdoor models", "Central cloud management"],
     sq: ["Access point Wi-Fi 6, 6E dhe 7", "Modele për tavan, mur dhe ambient të jashtëm", "Menaxhim qendror në cloud"] },
-  { id: "tplink-omada-switch", name: "TP-Link Omada switches & gateways", brand: "TP-Link", cat: "network", ill: "switch", logo: "tplink", need: "network",
+  { id: "tplink-omada-switch", name: "TP-Link Omada switches & gateways", brand: "TP-Link", cat: "network", ill: "switch-b", logo: "tplink", need: "network",
     en: ["Managed PoE switches", "VPN gateways and routers", "One Omada controller for all"],
     sq: ["Switch PoE të menaxhueshëm", "Gateway dhe router VPN", "Një kontrollues Omada për të gjitha"] },
   { id: "apc-smart-ups", name: "APC Smart-UPS", brand: "APC", cat: "power", ill: "ups", logo: "apc", need: "ups",
@@ -388,6 +388,48 @@ $("qRequest").addEventListener("click", () => {
 
 
 
+/* ---------- Town: choose a building, see what matters there, load it into the planner ---------- */
+// org = the matching answer in the offer form; people, floors, kind, servers = the example for the planner
+const TOWN = [
+  { k: "ministry", org: "Ministry / agency", people: 300, floors: 5, kind: "mix", servers: true,
+    en: ["Ministry", "Many departments, strict rules and documents that must stay private.", ["Separate networks for staff, guests and public counters", "Servers in your own building, with a daily backup", "Paperwork ready for inspection and audit"]],
+    sq: ["Ministri", "Shumë departamente, rregulla të rrepta dhe dokumente që duhet të mbeten private.", ["Rrjete të ndara për stafin, vizitorët dhe sportelet", "Serverë në ndërtesën tuaj, me kopje rezervë çdo ditë", "Dokumentacion gati për inspektim dhe auditim"]] },
+  { k: "municipality", org: "Municipality", people: 120, floors: 3, kind: "desktop", servers: true,
+    en: ["Municipality", "Citizens are waiting at the counter, so the counter has to work.", ["Counter computers and printers that are ready every morning", "Backup power for the network and the servers", "One network for the main building and the smaller offices"]],
+    sq: ["Komunë", "Qytetarët presin në sportel, prandaj sporteli duhet të punojë.", ["Kompjuterë dhe printerë në sportele, gati çdo mëngjes", "Energji rezervë për rrjetin dhe serverët", "Një rrjet për ndërtesën kryesore dhe zyrat më të vogla"]] },
+  { k: "school", org: "Education", people: 80, floors: 2, kind: "desktop", servers: false,
+    en: ["School", "Whole classes go online in the same minute.", ["Wi-Fi sized for full classrooms", "Computer rooms that are quick to reset between lessons", "Safe internet access for pupils"]],
+    sq: ["Shkollë", "Klasa të tëra lidhen në internet në të njëjtën minutë.", ["Wi-Fi i llogaritur për klasa plot", "Kabinete kompjuterësh që rikthehen shpejt mes orëve", "Qasje e sigurt në internet për nxënësit"]] },
+  { k: "hospital", org: "Healthcare", people: 250, floors: 6, kind: "mix", servers: true,
+    en: ["Hospital", "Work goes on day and night, so the systems cannot stop.", ["A second firewall that takes over if the first one fails", "Backup power for the network and the servers", "Patient records kept apart from the guest Wi-Fi"]],
+    sq: ["Spital", "Puna vazhdon ditë e natë, prandaj sistemet nuk duhet të ndalen.", ["Një firewall i dytë që vazhdon punën nëse i pari ndalet", "Energji rezervë për rrjetin dhe serverët", "Të dhënat e pacientëve të ndara nga Wi-Fi i vizitorëve"]] },
+  { k: "enterprise", org: "Public enterprise", people: 90, floors: 2, kind: "laptop", servers: true,
+    en: ["Public enterprise", "Offices, workshops and sites that have to work as one.", ["Secure links between all your sites", "Network and Wi-Fi in halls and yards, not only in offices", "Laptops for the teams who work in the field"]],
+    sq: ["Ndërmarrje publike", "Zyra, punëtori dhe pika pune që duhet të funksionojnë si një.", ["Lidhje të sigurta mes të gjitha pikave tuaja", "Rrjet dhe Wi-Fi në salla e oborre, jo vetëm në zyra", "Laptopë për ekipet që punojnë në terren"]] },
+  { k: "business", org: "Business", people: 140, floors: 7, kind: "laptop", servers: false,
+    en: ["Company", "You hire, move and grow, and the technology has to keep up.", ["Laptops ready on a new colleague's first day", "Email and files in Microsoft 365, without servers of your own", "A network you can extend floor by floor"]],
+    sq: ["Kompani", "Punësoni, zhvendoseni dhe rriteni, dhe teknologjia duhet t'ju ndjekë.", ["Laptopë gati në ditën e parë të kolegut të ri", "Email dhe skedarë në Microsoft 365, pa serverë tuajt", "Rrjet që mund ta zgjeroni kat pas kati"]] }
+];
+const TT = { en: (p, f) => `Example: ${p} people on ${f} floors`, sq: (p, f) => `Shembull: ${p} persona në ${f} kate` };
+let place = TOWN[0];
+$("townPick").innerHTML = TOWN.map(t => `<button type="button" data-k="${t.k}"></button>`).join("");
+function renderTown() {
+  const [, line, points] = place[lang];
+  $("townPick").querySelectorAll("button").forEach((b, i) => { b.textContent = TOWN[i][lang][0]; b.classList.toggle("on", TOWN[i] === place); b.setAttribute("aria-pressed", TOWN[i] === place); });
+  $("town").querySelectorAll("[data-b]").forEach(g => g.classList.toggle("on", g.dataset.b === place.k));
+  $("townText").innerHTML = `<h3>${line}</h3><ul>${points.map(x => `<li><svg aria-hidden="true"><use href="#check"/></svg><span>${x}</span></li>`).join("")}</ul><p>${TT[lang](place.people, place.floors)}</p>`;
+}
+const pickPlace = k => { place = TOWN.find(t => t.k === k); renderTown(); };
+$("townPick").addEventListener("click", e => { const b = e.target.closest("button"); if (b) pickPlace(b.dataset.k); });
+$("town").addEventListener("click", e => { const g = e.target.closest("[data-b]"); if (g) pickPlace(g.dataset.b); });
+const chooseOrg = () => { wiz.querySelector(`input[name="org"][value="${place.org}"]`).checked = true; };
+$("townPlan").addEventListener("click", () => {
+  $("planPeople").value = place.people; $("planRange").value = toSlider(place.people); $("planFloors").value = place.floors;
+  document.querySelector(`input[name="kind"][value="${place.kind}"]`).checked = true; $("planServers").checked = place.servers; $("planLicences").checked = true;
+  chooseOrg(); renderPlan(); $("planner").scrollIntoView();
+});
+$("townOffer").addEventListener("click", chooseOrg);
+
 /* ---------- Planner: people and floors in, equipment list out ---------- */
 const PT = {
   en: {
@@ -423,22 +465,33 @@ function planItems() {
   const firewalls = people > 100 ? 2 : 1, srv = people <= 50 ? 1 : people <= 200 ? 2 : Math.ceil(people / 100) + 1;
   const small = people <= 50;
   return { people, floors, list: [
-    laptops && ["hp-elitebook", "laptop", laptops, t.laptop, desktops ? t.pcHalf : t.pc],
-    desktops && ["dell-pro-desktop", "desktop", desktops, t.desktop, laptops ? t.pcHalf : t.pc],
-    ["omada-ap", "ap", aps, t.ap, t.apWhy],
-    [small ? "tplink-omada-switch" : "cisco-catalyst", "switch", switches, t.sw, t.swWhy],
-    ["checkpoint-quantum", "firewall", firewalls, t.fw, firewalls === 2 ? t.fw2 : t.fw1],
-    servers && ["dell-poweredge", "server", srv, t.srv, t.srvWhy(srv)],
-    ["apc-smart-ups", "ups", floors + (servers ? 1 : 0), t.ups, t.upsWhy(servers)],
-    $("planLicences").checked && ["microsoft-licensing", "software", people, t.lic, t.licWhy]
+    laptops && ["hp-elitebook", laptops, t.laptop, desktops ? t.pcHalf : t.pc],
+    desktops && ["dell-pro-desktop", desktops, t.desktop, laptops ? t.pcHalf : t.pc],
+    ["omada-ap", aps, t.ap, t.apWhy],
+    [small ? "tplink-omada-switch" : "cisco-catalyst", switches, t.sw, t.swWhy],
+    ["checkpoint-quantum", firewalls, t.fw, firewalls === 2 ? t.fw2 : t.fw1],
+    servers && ["dell-poweredge", srv, t.srv, t.srvWhy(srv)],
+    ["apc-smart-ups", floors + (servers ? 1 : 0), t.ups, t.upsWhy(servers)],
+    $("planLicences").checked && ["microsoft-licensing", people, t.lic, t.licWhy]
   ].filter(Boolean) };
 }
 function renderPlan() {
   const { people, floors, list } = planItems();
+  drawPlan(people, floors);
   $("planFloorsOut").textContent = floors;
   $("planTitle").textContent = PT[lang].title(people, floors);
-  $("planList").innerHTML = list.map(([, ill, n, name, why]) =>
-    `<div class="plan-item"><span class="q">${n}</span><svg aria-hidden="true"><use href="#ill-${ill}"/></svg><div><b>${name}</b><small>${why}</small></div></div>`).join("");
+  $("planList").innerHTML = list.map(([id, n, name, why]) =>
+    `<div class="plan-item"><span class="q">${n}</span><svg aria-hidden="true"><use href="#ill-${byId[id].ill}"/></svg><div><b>${name}</b><small>${why}</small></div></div>`).join("");
+}
+/* The building next to the questions: one storey per floor, more lit windows for more people */
+const STOREY = {{json.storey}};
+function drawPlan(people, floors) {
+  const up = 21.6, total = floors * 9, share = Math.min(1, people / 3 / total); // one lit window for about three people
+  let i = 0;
+  const storeys = Array.from({ length: floors }, (_, f) => `<g transform="translate(0 ${-f * up})">${STOREY.floor.replace(/b-win/g, m => (++i * .618) % 1 < share ? "b-win on" : m)}</g>`).join("");
+  const h = 165 + floors * up;
+  $("planArt").setAttribute("viewBox", `330 ${236 - h} 270 ${h}`);
+  $("planArt").innerHTML = STOREY.ground + storeys + `<g transform="translate(0 ${-floors * up})">${STOREY.roof}</g>`;
 }
 $("planRange").addEventListener("input", e => { $("planPeople").value = fromSlider(+e.target.value); renderPlan(); });
 $("planPeople").addEventListener("input", () => { $("planRange").value = toSlider(clamp($("planPeople").value, 1, PEOPLE_MAX)); renderPlan(); });
@@ -446,7 +499,7 @@ $("planPeople").addEventListener("change", e => { e.target.value = clamp(e.targe
 $("planForm").addEventListener("input", renderPlan);
 $("planForm").addEventListener("submit", e => e.preventDefault());
 $("planAdd").addEventListener("click", () => {
-  planItems().list.forEach(([id, , n]) => { basket[id] = n; }); // replaces earlier numbers, so planning again never doubles them
+  planItems().list.forEach(([id, n]) => { basket[id] = n; }); // replaces earlier numbers, so planning again never doubles them
   saveBasket(); renderBasket(); renderCatalogue(); openDrawer();
 });
 $("planRange").value = toSlider(+$("planPeople").value);

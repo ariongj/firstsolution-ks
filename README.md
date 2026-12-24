@@ -22,11 +22,12 @@ Button and text colours are adjusted automatically so they stay readable with th
 ## What is included
 
 - **Building walk-through:** an illustrated office building that lights up desks, network, servers, power and security as the visitor scrolls, each explained in plain language
+- **Town of six buildings** (ministry, municipality, school, hospital, public enterprise, company): what matters in each, and an example that loads into the planner
 - **Planner:** people and floors in, equipment list out, with the reason for every number and one button to add it all to the quote list
 - **Catalogue** with 14 product lines, filters and search, and a **quote list** saved in the visitor's browser
 - **Offer request** in three steps, filled in from whatever the visitor was looking at
 - How a contract runs for institutions, with the documents they receive at each step
-- Example projects, about, common questions, contact with a map that loads on request
+- About, common questions, contact with a map that loads on request
 - Two-page company profile PDF in both languages, 404 page, favicon, web manifest, sitemap
 
 ## Where things are
@@ -36,8 +37,12 @@ Button and text colours are adjusted automatically so they stay readable with th
 | `brand.json` | Name, contacts, colours |
 | `src/index.html` | Page structure and English texts |
 | `src/sq.json` | Albanian texts (the build stops if one is missing) |
-| `src/app.js` | Products, planner rules and all behaviour |
+| `src/app.js` | Products, building examples, planner rules and all behaviour |
 | `src/building.mjs` | The building drawing |
+| `src/town.mjs` | The town, and the building in the planner |
+| `src/products.mjs` | Product drawings |
+| `src/papers.mjs` | The papers in the contract steps |
+| `src/iso.mjs` | Small drawing kit the town and products share |
 | `src/style.css` | Styles |
 | `src/profile.mjs` | Company profile PDF |
 
@@ -45,7 +50,7 @@ Button and text colours are adjusted automatically so they stay readable with th
 
 - **Texts:** all copy is sample content. The buyer must confirm every claim, above all tender experience, warranty terms, client types and response times. The planner's rules are common rules of thumb (`planItems` in `src/app.js`); the buyer's engineers should approve them.
 - **Vendor names and logos:** HP, Dell, Lenovo, Cisco, Microsoft, Check Point, APC, TP-Link and Omada are trademarks of their owners. Keep only the vendors the buyer really supplies, and follow each vendor's partner rules for logo use.
-- **Photos:** loaded from Unsplash. Replace them with the buyer's own photos where possible.
+- **Photo:** the team photo in About is loaded from Unsplash. Replace it with the buyer's own team.
 - **Offer request:** by default it opens the visitor's email app with the request filled in. To deliver requests straight to an inbox, create a form at a service such as Formspree and put its `https://` address in `formEndpoint` in `brand.json`. The site sends JSON with `name`, `email`, `subject` and `message`.
 
 ## Publish the demo

@@ -7,6 +7,9 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { profileHTML } from "./src/profile.mjs";
 import { buildingSVG, pins, ratio } from "./src/building.mjs";
+import { productSymbols } from "./src/products.mjs";
+import { townSVG, darkOffice, storey, storeyGround, storeyRoof } from "./src/town.mjs";
+import { papers } from "./src/papers.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const read = f => readFileSync(join(root, f), "utf8");
@@ -67,18 +70,19 @@ const raw = {
   themeVars, headExtra, "mark.viewBox": logo[1], "mark.inner": logo[2].trim(),
   mapQuery: encodeURIComponent(brand.map), tel: brand.phone.replace("(0)", "").replace(/[^+\d]/g, ""),
   conceptNote: brand.concept ? `      <span class="concept-note"><span lang="en">${conceptText.en}</span><span lang="sq">${conceptText.sq}</span></span>\n` : "",
-  building: buildingSVG, buildingRatio: ratio
+  building: buildingSVG, buildingRatio: ratio, products: productSymbols, town: townSVG, darkOffice
 };
 // Values used as JavaScript data rather than as HTML
 const json = {
   titles: { en: `${brand.name} — ${brand.tagline.en}`, sq: `${brand.name} — ${brand.tagline.sq}` },
-  formEndpoint: brand.formEndpoint ?? "",
+  formEndpoint: brand.formEndpoint ?? "", storey: { floor: storey, ground: storeyGround, roof: storeyRoof },
   get sq() { return Object.fromEntries(Object.entries(JSON.parse(read("src/sq.json"))).map(([k, v]) => [k, fill(v)])); }
 };
 if (json.formEndpoint && !json.formEndpoint.startsWith("https://")) throw new Error("brand.json: formEndpoint must be empty or start with https://");
 function value(key) {
   if (key in raw) return raw[key];
   const [group, name] = key.split(".");
+  if (group === "paper") return papers[name];
   if (group === "pin") return pins[name][key.split(".")[2]];
   if (group === "c" && c[name]) return c[name];
   if (group === "rgb" && c[name]) return toRgb(c[name]).join(",");
