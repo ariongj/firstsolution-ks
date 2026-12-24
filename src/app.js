@@ -24,7 +24,7 @@ function setLang(l) {
   document.querySelectorAll(".lang button").forEach(b => { b.classList.toggle("on", b.dataset.lang === l); b.setAttribute("aria-pressed", b.dataset.lang === l); });
   document.querySelectorAll(".profile-link").forEach(a => { a.href = `company-profile-${l}.pdf`; });
   word = 0; $("rotator").textContent = WORDS[l][0];
-  if (ready) { renderTown(); wizRender(); renderPlan(); renderFilters(); renderCatalogue(); renderBasket(); }
+  if (ready) { renderTown(); wizRender(); renderPlan(); renderFilters(); renderCatalogue(); renderBasket(); restSections(); }
 }
 document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
   setLang(b.dataset.lang);
@@ -520,6 +520,14 @@ const photos = new IntersectionObserver(entries => entries.forEach(e => {
   e.target.style.setProperty("--img", `url('${src}')`); photos.unobserve(e.target);
 }), { rootMargin: "700px 0px" });
 document.querySelectorAll("[data-img]").forEach(el => photos.observe(el));
+
+/* ---------- Let sections rest while they are far from the screen (see "rest" in style.css) ---------- */
+let restTimer, lastWidth = innerWidth;
+function restSections() {
+  document.documentElement.classList.remove("rest"); clearTimeout(restTimer); // draw everything once, so heights are real
+  restTimer = setTimeout(() => document.fonts.ready.then(() => requestAnimationFrame(() => setTimeout(() => document.documentElement.classList.add("rest"), 50))), 150);
+}
+window.addEventListener("resize", () => { if (innerWidth !== lastWidth) { lastWidth = innerWidth; restSections(); } });
 
 /* ---------- Start: saved language first, otherwise the browser's ---------- */
 $("year").textContent = new Date().getFullYear();

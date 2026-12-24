@@ -29,6 +29,9 @@ main section:not(.story) :focus-visible, .drawer :focus-visible { outline-color:
 .wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 24px; }
 .section { padding: 112px 0; }
 .tinted { background: var(--soft); }
+/* Sections far from the screen are not drawn until the visitor comes near, which keeps slow phones smooth.
+   app.js adds "rest" once the browser knows their real heights, so menu links still land exactly. */
+.section { contain-intrinsic-size: auto 1000px; } .rest .section { content-visibility: auto; }
 .intro { max-width: 700px; margin-bottom: 48px; }
 .intro p { margin-top: 18px; font-size: 19px; color: var(--ink-soft); }
 .skip { position: fixed; left: 16px; top: 16px; transform: translateY(-200%); z-index: 101; background: #fff; padding: 10px 16px; border-radius: 10px; font-weight: 700; }
